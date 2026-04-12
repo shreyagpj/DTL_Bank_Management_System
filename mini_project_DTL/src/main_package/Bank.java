@@ -1,3 +1,5 @@
+package main_package;
+
 // Bank class
 public class Bank {
 

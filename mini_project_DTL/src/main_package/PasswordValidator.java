@@ -1,32 +1,19 @@
 package main_package;
 
+// Validates password strength
 public class PasswordValidator {
 
     public static boolean isValid(String password) {
-        
-        // check length
-        if (password.length() < 8) {
-            return false;
+        if (password.length() < 8) return false;
+
+        boolean hasUpper = false, hasLower = false, hasDigit = false;
+
+        for (char c : password.toCharArray()) {
+            if (Character.isUpperCase(c)) hasUpper = true;
+            if (Character.isLowerCase(c)) hasLower = true;
+            if (Character.isDigit(c)) hasDigit = true;
         }
 
-        boolean hasUpper = false;
-        boolean hasLower = false;
-        boolean hasDigit = false;
-
-        // check each character
-        for (char ch : password.toCharArray()) {
-            if (Character.isUpperCase(ch)) {
-                hasUpper = true;
-            } 
-            else if (Character.isLowerCase(ch)) {
-                hasLower = true;
-            } 
-            else if (Character.isDigit(ch)) {
-                hasDigit = true;
-            }
-        }
-
-        // return true only if all conditions met
         return hasUpper && hasLower && hasDigit;
     }
 }
